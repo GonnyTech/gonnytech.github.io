@@ -95,6 +95,7 @@
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           Visit Repository
         </a>
+        <span class="btn-secondary-style" data-github-stars title="GitHub stars" style="cursor: default;"><i class="fa-solid fa-star" style="color: var(--accent-color);"></i> <span data-star-count>—</span></span>
         <a class="btn-secondary-style" href="portfolio.html">
           <i class="fa-solid fa-arrow-left"></i>
           Back to Portfolio
@@ -165,6 +166,21 @@
 
     hamburgerBtn.addEventListener('click', openMenu);
     closeOverlayBtn.addEventListener('click', closeMenu);
+
+// Live GitHub star counter (Server Guardian)
+document.querySelectorAll('[data-github-stars]').forEach((el) => {
+  fetch('https://api.github.com/repos/GonnyTech/ServerManager')
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((data) => {
+      const count = el.querySelector('[data-star-count]');
+      if (count && typeof data.stargazers_count === 'number') {
+        count.textContent = data.stargazers_count;
+      } else {
+        el.style.display = 'none';
+      }
+    })
+    .catch(() => { el.style.display = 'none'; });
+});
   </script>
 
 </body>
