@@ -72,6 +72,7 @@
     </section>
 
     <section class="card project-detail-body">
+        <span class="tech-pill star-counter" data-github-stars title="GitHub stars" style="display: none; align-items: center; gap: 0.35rem; margin-bottom: 1rem;"><i class="fa-solid fa-star" style="color: var(--accent-color);"></i><span data-star-count></span></span>
       <p>
         A lightweight, semi-automated Linux server management tool built for Ubuntu environments.
         Server Guardian bridges the gap between full automation and human control by combining a
@@ -95,7 +96,6 @@
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
           Visit Repository
         </a>
-        <span class="btn-secondary-style" data-github-stars title="GitHub stars" style="cursor: default;"><i class="fa-solid fa-star" style="color: var(--accent-color);"></i> <span data-star-count>—</span></span>
         <a class="btn-secondary-style" href="portfolio.html">
           <i class="fa-solid fa-arrow-left"></i>
           Back to Portfolio
@@ -173,8 +173,8 @@ document.querySelectorAll('[data-github-stars]').forEach((el) => {
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((data) => {
       const count = el.querySelector('[data-star-count]');
-      if (count && typeof data.stargazers_count === 'number') {
-        count.textContent = data.stargazers_count;
+      if (count && typeof data.stargazers_count === 'number' && data.stargazers_count > 0) {
+        count.textContent = data.stargazers_count; el.style.display = 'inline-flex';
       } else {
         el.style.display = 'none';
       }
