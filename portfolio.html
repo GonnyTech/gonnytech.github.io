@@ -585,16 +585,28 @@
       }
 
       if (brokeAiForm) {
-        brokeAiForm.addEventListener('submit', (e) => {
+        brokeAiForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          if (brokeAiForm) brokeAiForm.style.display = 'none';
-          if (brokeAiModalDesc) brokeAiModalDesc.style.display = 'none';
-          if (brokeAiSuccessMsg) brokeAiSuccessMsg.style.display = 'block';
-
-          setTimeout(() => {
-            closeBrokeAiModal();
-            brokeAiForm.reset();
-          }, 2500);
+          const submitBtn = brokeAiForm.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            const response = await fetch(brokeAiForm.action, {
+              method: 'POST',
+              body: new FormData(brokeAiForm),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (!response.ok) throw new Error('Formspree error ' + response.status);
+            brokeAiForm.style.display = 'none';
+            if (brokeAiModalDesc) brokeAiModalDesc.style.display = 'none';
+            if (brokeAiSuccessMsg) brokeAiSuccessMsg.style.display = 'block';
+            setTimeout(() => {
+              closeBrokeAiModal();
+              brokeAiForm.reset();
+            }, 2500);
+          } catch (err) {
+            if (submitBtn) submitBtn.disabled = false;
+            alert('Something went wrong. Please try again or contact me on GitHub.');
+          }
         });
       }
 
