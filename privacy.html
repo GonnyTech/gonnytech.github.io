@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samuele Gonnella - Portfolio</title>
+  <title>Samuele Gonnella - Privacy Policy</title>
   <meta name="description"
     content="Personal portfolio of Samuele Gonnella, Junior Fullstack Web Developer and Trainee EMT. Showcasing web applications, Android development, and tech stack.">
   <!-- Fonts -->
@@ -40,7 +40,7 @@
 
       <!-- Desktop Menu -->
       <ul class="nav-menu">
-        <li class="nav-item"><a href="index.html" class="active">Home</a></li>
+        <li class="nav-item"><a href="index.html">Home</a></li>
         <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
         <li class="nav-item"><a href="about.html">About</a></li>
         <li>
@@ -66,7 +66,7 @@
       </button>
     </div>
     <ul class="overlay-menu">
-      <li class="overlay-item"><a href="index.html" class="active">Home</a></li>
+      <li class="overlay-item"><a href="index.html">Home</a></li>
       <li class="overlay-item"><a href="portfolio.html">Portfolio</a></li>
       <li class="overlay-item"><a href="about.html">About</a></li>
     </ul>
@@ -77,25 +77,8 @@
   </div>
 
   <!-- Main Content -->
-  <ul class="nav-menu">
-    <li class="nav-item"><a href="index.html">Home</a></li>
-    <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
-    <li class="nav-item"><a href="about.html">About</a></li>
-    <li>
-      <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark mode">
-        <i class="fa-solid fa-sun" id="theme-icon"></i>
-      </button>
-    </li>
-  </ul>
-
-  <!-- Mobile Hamburger Button -->
-  <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-    <i class="fa-solid fa-bars"></i>
-  </button>
-</nav>
-
-
-<div class="portfolio-title-hero" style="margin-bottom: 2rem;">
+  <main class="container fade-in">
+    <div class="portfolio-title-hero" style="margin-bottom: 2rem;">
   <h1 class="hero-title">Privacy Policy</h1>
   <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.5rem;">Last updated: October 2026</p>
 </div>
@@ -146,9 +129,85 @@
     </a>
   </div>
 
-</section>
+  </section>
+  </main>
 
-<div class="footer-copyright">
-  <span>&copy; 2026, Samuele Gonnella | All Rights Reserved.</span>
-  <a href="LICENSE" class="btn-license" aria-label="See License terms">See License</a>
-</div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="footer-logo">Samuele Gonnella</span>
+        <span class="footer-subtitle">Jr. Full Stack Developer - EMT</span>
+        <span class="footer-location"><i class="fa-solid fa-location-dot"></i> Based in Milano, IT</span>
+      </div>
+      <div class="footer-contacts-column">
+        <span class="footer-contacts-title">Contacts</span>
+        <a href="mailto:samuelegonnella@etik.com" class="footer-contact-item">
+          <i class="fa-solid fa-envelope"></i> samuelegonnella@etik.com
+        </a>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <span>&copy; 2026, Samuele Gonnella | All Rights Reserved.</span>
+      <a href="LICENSE" class="btn-license" aria-label="See License terms">See License</a>
+      <a href="privacy.html" class="btn-license" aria-label="See Privacy Policy">See Privacy</a>
+    </div>
+  </footer>
+
+  <script>
+// Theme toggle
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const themeIcon = document.getElementById('theme-icon');
+const overlayThemeToggle = document.getElementById('overlay-theme-toggle');
+const overlayThemeIcon = document.getElementById('overlay-theme-icon');
+const overlayThemeLabel = document.getElementById('overlay-theme-label');
+
+function updateThemeUI() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  if (themeIcon) themeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  if (overlayThemeIcon) overlayThemeIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+  if (overlayThemeLabel) overlayThemeLabel.textContent = isLight ? 'Dark mode' : 'Light mode';
+}
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  if (isLight) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+  }
+  updateThemeUI();
+}
+updateThemeUI();
+if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+if (overlayThemeToggle) overlayThemeToggle.addEventListener('click', toggleTheme);
+
+// Hamburger menu
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const closeOverlayBtn = document.getElementById('close-overlay-btn');
+const navOverlay = document.getElementById('nav-overlay');
+
+function openMenu() {
+  if (!navOverlay) return;
+  navOverlay.classList.add('open');
+  navOverlay.setAttribute('aria-hidden', 'false');
+  if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  if (!navOverlay) return;
+  navOverlay.classList.remove('open');
+  navOverlay.setAttribute('aria-hidden', 'true');
+  if (hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+if (hamburgerBtn) hamburgerBtn.addEventListener('click', openMenu);
+if (closeOverlayBtn) closeOverlayBtn.addEventListener('click', closeMenu);
+if (navOverlay) {
+  navOverlay.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+}
+  </script>
+</body>
+</html>
