@@ -4,58 +4,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Probe &mdash; Local Health Connect Analytics</title>
   <meta name="description"
     content="Details about the Health Probe project by Samuele Gonnella: a local-first Android app for Health Connect data with deterministic aggregates and a personal 28-day baseline.">
-  <title>Health Probe &mdash; Local Health Connect Analytics | Samuele Gonnella</title>
+  <!-- Fonts -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/mobile.css">
   <script>
     (function () {
-      var theme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', theme);
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
 </head>
 
 <body>
 
-  <!-- Header / Navbar -->
-  <header class="header">
-    <div class="container">
-      <a href="index.html" class="logo">GonnyTech<span>.</span></a>
-      <nav class="nav-links">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="portfolio.html" class="nav-link active">Portfolio</a>
-      </nav>
-      <div class="header-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
-          <i class="fa-solid fa-sun"></i>
-        </button>
-        <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Menu">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
-    </div>
+  <!-- Header & Navbar -->
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="index.html" class="nav-logo">Samuele Gonnella</a>
+
+      <!-- Desktop Menu -->
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html">Home</a></li>
+        <li class="nav-item"><a href="portfolio.html" class="active">Portfolio</a></li>
+        <li class="nav-item"><a href="about.html">About</a></li>
+        <li>
+          <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark mode">
+            <i class="fa-solid fa-sun" id="theme-icon"></i>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
   </header>
 
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" id="mobile-menu">
-    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close Menu">
-      <i class="fa-solid fa-xmark"></i>
+  <!-- Mobile Hamburger Overlay Menu -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+    <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+      <span class="nav-logo" style="font-size: 2.2rem;">Samuele Gonnella</span>
+      <button class="hamburger-btn" id="close-overlay-btn" aria-label="Close Navigation Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <ul class="overlay-menu">
+      <li class="overlay-item"><a href="index.html">Home</a></li>
+      <li class="overlay-item"><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li class="overlay-item"><a href="about.html">About</a></li>
+    </ul>
+    <button class="overlay-theme-toggle" id="overlay-theme-toggle" aria-label="Toggle light/dark mode">
+      <i class="fa-solid fa-circle-half-stroke" id="overlay-theme-icon"></i>
+      <span id="overlay-theme-label">Switch theme</span>
     </button>
-    <nav class="mobile-nav-links">
-      <a href="index.html" class="mobile-nav-link">Home</a>
-      <a href="about.html" class="mobile-nav-link">About</a>
-      <a href="portfolio.html" class="mobile-nav-link active">Portfolio</a>
-    </nav>
   </div>
 
   <main class="container fade-in">
     <section class="project-detail-hero">
       <h1 class="project-detail-title">Health Probe &mdash; Local Health Connect Analytics</h1>
       <div class="project-detail-image-container">
-        <img src="img/health-probe.png" alt="Screenshot of Health Probe"
+        <img src="img/health-probe.png" alt="Health Probe screenshot"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="img-placeholder" style="display:none;">Health Probe</div>
       </div>
@@ -90,7 +108,7 @@
           through adapters, with Gadgetbridge as a planned direction.</li>
       </ul>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0;">
         <span class="tech-pill">Kotlin</span>
         <span class="tech-pill">Jetpack Compose</span>
         <span class="tech-pill">Material 3 Expressive</span>
@@ -148,140 +166,146 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Samuele Gonnella. All rights reserved.</p>
-      <div class="footer-socials">
-        <a href="https://github.com/GonnyTech" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub">
-          <i class="fa-brands fa-github"></i>
-        </a>
-        <a href="https://www.linkedin.com/in/samuele-gonnella-1b48a93b7/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
-          <i class="fa-brands fa-linkedin"></i>
-        </a>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">Samuele Gonnella</div>
+        <p class="footer-subtitle">Jr. Full Stack Developer - EMT</p>
+        <div class="footer-socials">
+          <a href="https://github.com/GonnyTech" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon-btn">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/samuele-gonnella-1b48a93b7/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon-btn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://www.instagram.com/samu.gonnella/" target="_blank" rel="noopener" aria-label="Instagram" class="social-icon-btn">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
       </div>
+      <div class="footer-contacts-column">
+        <p class="footer-info">
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:samuele.gonnella.sg@gmail.com">samuele.gonnella.sg@gmail.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <span>&copy; 2026, Samuele Gonnella | All Rights Reserved.</span>
+      <a href="LICENSE" class="btn-license" aria-label="See License terms">See License</a>
+      <a href="privacy.html" class="btn-license" aria-label="See Privacy terms">See Privacy</a>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // ── Theme Toggle Logic ──────────────────────────────────────────────
-      const themeToggle = document.getElementById('theme-toggle');
-      const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    const overlayBtn = document.getElementById('overlay-theme-toggle');
+    const overlayIcon = document.getElementById('overlay-theme-icon');
+    const overlayLabel = document.getElementById('overlay-theme-label');
 
-      function updateThemeIcon(theme) {
-        if (!themeIcon) return;
-        if (theme === 'light') {
-          themeIcon.className = 'fa-solid fa-moon';
-        } else {
-          themeIcon.className = 'fa-solid fa-sun';
-        }
+    function isLight() { return html.getAttribute('data-theme') === 'light'; }
+
+    function updateThemeUI() {
+      if (isLight()) {
+        themeIcon.className = 'fa-solid fa-moon';
+        overlayIcon.className = 'fa-solid fa-moon';
+        overlayLabel.textContent = 'Dark mode';
+      } else {
+        themeIcon.className = 'fa-solid fa-sun';
+        overlayIcon.className = 'fa-solid fa-sun';
+        overlayLabel.textContent = 'Light mode';
       }
+    }
 
-      updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+    function toggleTheme() {
+      if (isLight()) { html.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+      else { html.setAttribute('data-theme', 'light'); localStorage.setItem('theme', 'light'); }
+      updateThemeUI();
+    }
 
-      if (themeToggle) {
-        themeToggle.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-theme') || 'dark';
-          const next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('theme', next);
-          updateThemeIcon(next);
-        });
-      }
+    themeBtn.addEventListener('click', toggleTheme);
+    overlayBtn.addEventListener('click', toggleTheme);
+    updateThemeUI();
 
-      // ── Hamburger Menu Logic ────────────────────────────────────────────
-      const hamburgerBtn = document.getElementById('hamburger-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const closeOverlayBtn = document.getElementById('close-overlay-btn');
+    const navOverlay = document.getElementById('nav-overlay');
 
-      if (hamburgerBtn && mobileMenu) {
-        hamburgerBtn.addEventListener('click', () => {
-          mobileMenu.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        });
-      }
-      if (mobileMenuClose && mobileMenu) {
-        mobileMenuClose.addEventListener('click', () => {
-          mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      }
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          if (mobileMenu) mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
+    function openMenu() { navOverlay.classList.add('open'); navOverlay.setAttribute('aria-hidden', 'false'); hamburgerBtn.setAttribute('aria-expanded', 'true'); }
+    function closeMenu() { navOverlay.classList.remove('open'); navOverlay.setAttribute('aria-hidden', 'true'); hamburgerBtn.setAttribute('aria-expanded', 'false'); }
 
-      // ── Health Probe Early Access Modal Logic ─────────────────────────────
-      const healthProbeModal = document.getElementById('health-probe-modal');
-      const openHealthProbeBtns = document.querySelectorAll('.open-health-probe-modal-btn');
-      const closeHealthProbeBtn = document.getElementById('close-health-probe-modal-btn');
-      const healthProbeForm = document.getElementById('health-probe-request-form');
-      const healthProbeSuccessMsg = document.getElementById('health-probe-success-message');
-      const healthProbeErrorMsg = document.getElementById('health-probe-error-message');
-      const healthProbeModalDesc = document.getElementById('health-probe-modal-desc');
+    hamburgerBtn.addEventListener('click', openMenu);
+    closeOverlayBtn.addEventListener('click', closeMenu);
 
-      function openHealthProbeModal(e) {
-        e.preventDefault();
-        if (healthProbeForm) {
-          healthProbeForm.style.display = 'flex';
-          const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
-          if (submitBtn) submitBtn.disabled = false;
-        }
-        if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'block';
-        if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'none';
-        if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
-        if (healthProbeModal) {
-          healthProbeModal.classList.add('open');
-          healthProbeModal.setAttribute('aria-hidden', 'false');
-        }
-      }
+    // Health Probe Early Access Modal Logic
+    const healthProbeModal = document.getElementById('health-probe-modal');
+    const openHealthProbeBtns = document.querySelectorAll('.open-health-probe-modal-btn');
+    const closeHealthProbeBtn = document.getElementById('close-health-probe-modal-btn');
+    const healthProbeForm = document.getElementById('health-probe-request-form');
+    const healthProbeSuccessMsg = document.getElementById('health-probe-success-message');
+    const healthProbeErrorMsg = document.getElementById('health-probe-error-message');
+    const healthProbeModalDesc = document.getElementById('health-probe-modal-desc');
 
-      openHealthProbeBtns.forEach(btn => btn.addEventListener('click', openHealthProbeModal));
-
-      function closeHealthProbeModal() {
-        if (healthProbeModal) {
-          healthProbeModal.classList.remove('open');
-          healthProbeModal.setAttribute('aria-hidden', 'true');
-        }
-      }
-
-      if (closeHealthProbeBtn) closeHealthProbeBtn.addEventListener('click', closeHealthProbeModal);
-      if (healthProbeModal) {
-        healthProbeModal.addEventListener('click', (e) => {
-          if (e.target === healthProbeModal) closeHealthProbeModal();
-        });
-      }
-
+    function openHealthProbeModal(e) {
+      e.preventDefault();
       if (healthProbeForm) {
-        healthProbeForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
-          if (submitBtn) submitBtn.disabled = true;
-          if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
-          try {
-            const response = await fetch(healthProbeForm.action, {
-              method: 'POST',
-              body: new FormData(healthProbeForm),
-              headers: { 'Accept': 'application/json' }
-            });
-            if (!response.ok) throw new Error('Formspree error ' + response.status);
-            healthProbeForm.style.display = 'none';
-            if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'none';
-            if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'block';
-            setTimeout(() => {
-              closeHealthProbeModal();
-              healthProbeForm.reset();
-              if (submitBtn) submitBtn.disabled = false;
-            }, 2500);
-          } catch (err) {
-            if (submitBtn) submitBtn.disabled = false;
-            if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'block';
-          }
-        });
+        healthProbeForm.style.display = 'flex';
+        const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = false;
       }
-    });
+      if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'block';
+      if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'none';
+      if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
+      if (healthProbeModal) {
+        healthProbeModal.classList.add('open');
+        healthProbeModal.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    openHealthProbeBtns.forEach(btn => btn.addEventListener('click', openHealthProbeModal));
+
+    function closeHealthProbeModal() {
+      if (healthProbeModal) {
+        healthProbeModal.classList.remove('open');
+        healthProbeModal.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    if (closeHealthProbeBtn) closeHealthProbeBtn.addEventListener('click', closeHealthProbeModal);
+    if (healthProbeModal) {
+      healthProbeModal.addEventListener('click', (e) => {
+        if (e.target === healthProbeModal) closeHealthProbeModal();
+      });
+    }
+
+    if (healthProbeForm) {
+      healthProbeForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
+        try {
+          const response = await fetch(healthProbeForm.action, {
+            method: 'POST',
+            body: new FormData(healthProbeForm),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (!response.ok) throw new Error('Formspree error ' + response.status);
+          healthProbeForm.style.display = 'none';
+          if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'none';
+          if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'block';
+          setTimeout(() => {
+            closeHealthProbeModal();
+            healthProbeForm.reset();
+            if (submitBtn) submitBtn.disabled = false;
+          }, 2500);
+        } catch (err) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'block';
+        }
+      });
+    }
   </script>
 </body>
 
