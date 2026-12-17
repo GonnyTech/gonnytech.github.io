@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Details about the Health Probe project by Samuele Gonnella: a local-first Android app for Health Connect data with deterministic aggregates and a personal 28-day baseline.">
+  <title>Health Probe &mdash; Local Health Connect Analytics | Samuele Gonnella</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    (function () {
+      var theme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">GonnyTech<span>.</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="portfolio.html" class="nav-link active">Portfolio</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close Menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <nav class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="about.html" class="mobile-nav-link">About</a>
+      <a href="portfolio.html" class="mobile-nav-link active">Portfolio</a>
+    </nav>
+  </div>
+
+  <main class="container fade-in">
+    <section class="project-detail-hero">
+      <h1 class="project-detail-title">Health Probe &mdash; Local Health Connect Analytics</h1>
+      <div class="project-detail-image-container">
+        <img src="img/health-probe.png" alt="Screenshot of Health Probe"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder" style="display:none;">Health Probe</div>
+      </div>
+    </section>
+
+    <section class="card project-detail-body">
+      <p>
+        Health Probe is a local-first Android app that reads Health Connect data recorded by a OnePlus Watch 2 via
+        OHealth and turns it into deterministic aggregates compared against a personal 28-day baseline. Instead of
+        invented health scores, it shows how today compares with your own recent history, and it can generate a
+        Markdown summary designed to be shared with local language models. The profile is encrypted with the Android
+        Keystore, there is no cloud sync and no account, and the interface is built with Material 3 Expressive on a
+        true-black OLED theme. The project is currently under development and will be released soon: request early
+        access below to be notified when the repository goes public.
+      </p>
+
+      <h2 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem;">Key Features</h2>
+      <ul style="line-height: 1.7; color: var(--text-secondary); margin-top: 0.75rem; padding-left: 1.25rem;">
+        <li><strong>Local Health Connect reading:</strong> health data is read on the device from Health Connect,
+          including data recorded by a OnePlus Watch 2 via OHealth, and never leaves the phone.</li>
+        <li><strong>Personal 28-day baseline:</strong> every metric is compared against your own previous 28 days,
+          not against population averages.</li>
+        <li><strong>Deterministic aggregates:</strong> the same input always produces the same output, with
+          transparent calculations and no invented health scores.</li>
+        <li><strong>Markdown export:</strong> a clean Markdown summary of the aggregates, designed to be pasted
+          into local language models for further analysis.</li>
+        <li><strong>Encrypted profile:</strong> profile data is encrypted using the Android Keystore.</li>
+        <li><strong>No cloud:</strong> no account, no server sync, no tracking.</li>
+        <li><strong>Material 3 Expressive:</strong> a modern Jetpack Compose interface with a true-black OLED
+          theme.</li>
+        <li><strong>Adapter direction:</strong> the architecture is designed to support additional data sources
+          through adapters, with Gadgetbridge as a planned direction.</li>
+      </ul>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;">
+        <span class="tech-pill">Kotlin</span>
+        <span class="tech-pill">Jetpack Compose</span>
+        <span class="tech-pill">Material 3 Expressive</span>
+        <span class="tech-pill">Health Connect</span>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <button id="open-health-probe-modal-btn" class="btn-secondary-style open-health-probe-modal-btn"
+          aria-label="Request early access to Health Probe">
+          <i class="fa-solid fa-key"></i> Request Early Access
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Health Probe Early Access Modal Overlay -->
+  <div class="cv-modal-overlay" id="health-probe-modal" aria-hidden="true">
+    <div class="cv-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary);">Request Early Access</h3>
+        <button class="hamburger-btn" id="close-health-probe-modal-btn" aria-label="Close modal" style="width: 36px; height: 36px; font-size: 0.9rem;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p id="health-probe-modal-desc" style="font-size: 0.9rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
+        Enter your email to request early access to the Health Probe GitHub repository as soon as it goes public.
+      </p>
+
+      <!-- Form con Formspree -->
+      <form id="health-probe-request-form" action="https://formspree.io/f/xoeeljqy" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
+        <input type="hidden" name="_subject" value="Health Probe early access request">
+        <input type="hidden" name="message" value="New Health Probe early access request from gonnytech.github.io. Please add the sender to the Health Probe early access list and notify them when the Health Probe repository is released to the public. The sender email address is in the email field.">
+        <input type="email" name="email" placeholder="Your email..." required
+          style="padding: 0.75rem 1rem; border-radius: 10px; background: var(--bg-primary); border: 2px solid var(--border-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.9rem; outline: none;">
+
+        <button type="submit" class="btn-style" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i>
+          Request Access
+        </button>
+        <p id="health-probe-error-message" role="alert" style="display: none; font-size: 0.9rem; color: #e5484d; text-align: center;">Something went wrong. Please try again or contact me on GitHub.</p>
+      </form>
+
+      <!-- Messaggio di ringraziamento -->
+      <div id="health-probe-success-message" style="display: none; text-align: center; padding: 1.5rem 0;">
+        <i class="fa-solid fa-circle-check" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 0.75rem;"></i>
+        <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0.5rem;">Request Received!</h4>
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
+          Thank you! You'll receive an invite or update as soon as Health Probe drops.<br>
+          <strong style="color: var(--text-primary); font-weight: 500;">Stay tuned!</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Samuele Gonnella. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="https://github.com/GonnyTech" target="_blank" rel="noopener" class="footer-social-link" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/samuele-gonnella-1b48a93b7/" target="_blank" rel="noopener" class="footer-social-link" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ── Theme Toggle Logic ──────────────────────────────────────────────
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+
+      function updateThemeIcon(theme) {
+        if (!themeIcon) return;
+        if (theme === 'light') {
+          themeIcon.className = 'fa-solid fa-moon';
+        } else {
+          themeIcon.className = 'fa-solid fa-sun';
+        }
+      }
+
+      updateThemeIcon(document.documentElement.getAttribute('data-theme') || 'dark');
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          updateThemeIcon(next);
+        });
+      }
+
+      // ── Hamburger Menu Logic ────────────────────────────────────────────
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+      if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      }
+      if (mobileMenuClose && mobileMenu) {
+        mobileMenuClose.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (mobileMenu) mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // ── Health Probe Early Access Modal Logic ─────────────────────────────
+      const healthProbeModal = document.getElementById('health-probe-modal');
+      const openHealthProbeBtns = document.querySelectorAll('.open-health-probe-modal-btn');
+      const closeHealthProbeBtn = document.getElementById('close-health-probe-modal-btn');
+      const healthProbeForm = document.getElementById('health-probe-request-form');
+      const healthProbeSuccessMsg = document.getElementById('health-probe-success-message');
+      const healthProbeErrorMsg = document.getElementById('health-probe-error-message');
+      const healthProbeModalDesc = document.getElementById('health-probe-modal-desc');
+
+      function openHealthProbeModal(e) {
+        e.preventDefault();
+        if (healthProbeForm) {
+          healthProbeForm.style.display = 'flex';
+          const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'block';
+        if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'none';
+        if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
+        if (healthProbeModal) {
+          healthProbeModal.classList.add('open');
+          healthProbeModal.setAttribute('aria-hidden', 'false');
+        }
+      }
+
+      openHealthProbeBtns.forEach(btn => btn.addEventListener('click', openHealthProbeModal));
+
+      function closeHealthProbeModal() {
+        if (healthProbeModal) {
+          healthProbeModal.classList.remove('open');
+          healthProbeModal.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      if (closeHealthProbeBtn) closeHealthProbeBtn.addEventListener('click', closeHealthProbeModal);
+      if (healthProbeModal) {
+        healthProbeModal.addEventListener('click', (e) => {
+          if (e.target === healthProbeModal) closeHealthProbeModal();
+        });
+      }
+
+      if (healthProbeForm) {
+        healthProbeForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = healthProbeForm.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'none';
+          try {
+            const response = await fetch(healthProbeForm.action, {
+              method: 'POST',
+              body: new FormData(healthProbeForm),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (!response.ok) throw new Error('Formspree error ' + response.status);
+            healthProbeForm.style.display = 'none';
+            if (healthProbeModalDesc) healthProbeModalDesc.style.display = 'none';
+            if (healthProbeSuccessMsg) healthProbeSuccessMsg.style.display = 'block';
+            setTimeout(() => {
+              closeHealthProbeModal();
+              healthProbeForm.reset();
+              if (submitBtn) submitBtn.disabled = false;
+            }, 2500);
+          } catch (err) {
+            if (submitBtn) submitBtn.disabled = false;
+            if (healthProbeErrorMsg) healthProbeErrorMsg.style.display = 'block';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
