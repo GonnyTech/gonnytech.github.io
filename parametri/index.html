@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Parametri. — I tuoi parametri, in locale.</title>
+<meta name="description" content="Parametri. è un'app salute pensata da un soccorritore: parametri vitali da Health Connect, baseline personale, scarti dichiarati, niente cloud, niente score inventati.">
+<style>
+:root{--bg:#000;--card:#0d1518;--navy:#102A33;--teal:#1F8A8A;--orange:#FF7A1A;--text:#f2f5f5;--muted:#9db4b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:48px 20px 64px}
+.logo{display:flex;align-items:center;gap:16px}
+.logo svg{width:64px;height:64px;border-radius:14px}
+.wordmark{font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+.wordmark .dot{color:var(--orange)}
+.tagline{color:var(--muted);font-size:1.15rem;margin-top:2px}
+.ecg{margin:36px 0 8px}
+.motto{font-size:1.6rem;font-weight:700;line-height:1.3;margin:28px 0 8px}
+.motto .ans{color:var(--orange)}
+.lead{color:var(--muted);font-size:1.05rem;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:36px 0}
+.card{background:var(--card);border:1px solid #1b2b30;border-radius:16px;padding:18px}
+.card h3{margin:0 0 8px;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.abcde{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.abcde span{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}
+.abcde span.absent{border-color:#3a4a4e;color:var(--muted)}
+h2{margin:44px 0 10px;font-size:1.35rem}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+input[type=email]{flex:1;min-width:240px;background:var(--card);border:1px solid #1b2b30;border-radius:12px;padding:14px 16px;color:var(--text);font-size:1rem}
+button{background:var(--orange);border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:1rem;color:#140a02;cursor:pointer}
+button:disabled{opacity:.6}
+.note{color:var(--muted);font-size:.9rem}
+footer{margin-top:56px;color:var(--muted);font-size:.9rem;border-top:1px solid #1b2b30;padding-top:20px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">
+    <svg viewBox="0 0 512 512" role="img" aria-label="Logo Parametri."><rect width="512" height="512" rx="96" fill="#000"/><path d="M150 400 V120 h110 a85 85 0 0 1 0 170 h-110" fill="none" stroke="#f2f5f5" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/><polyline points="60,330 170,330 205,260 245,395 280,330 452,330" fill="none" stroke="#FF7A1A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <div class="wordmark">Parametri<span class="dot">.</span></div>
+      <div class="tagline">I tuoi parametri, in locale.</div>
+    </div>
+  </div>
+
+  <p class="motto">Cosa ti porti per prima cosa su un servizio?<br><span class="ans">I parametri.</span></p>
+  <p class="lead">Parametri. è un'app salute pensata da un soccorritore. Legge i dati del tuo watch da Health Connect, li confronta con la tua baseline personale di 28 giorni e dichiara gli scarti. Niente cloud, niente account, niente score inventati: se un dato manca, lo dice.</p>
+
+  <div class="grid">
+    <div class="card"><h3>Baseline personale</h3><p>Sonno, frequenza cardiaca a riposo, respiro notturno: mediana di 28 giorni, scarti calcolati dal codice, non da un modello.</p></div>
+    <div class="card"><h3>ABCDE deterministico</h3><div class="abcde"><span class="absent">A assente</span><span>B respiro</span><span>C circolo</span><span>D sonno</span><span>E attività</span></div><p>La valutazione primaria, applicata ai dati quotidiani. Tre esiti per lettera: in linea, scarto, dato assente.</p></div>
+    <div class="card"><h3>Scheda Parametri .md</h3><p>Un riassunto Markdown completo da salvare sul telefono o discutere con un modello locale. Il profilo personale entra solo se lo decidi tu.</p></div>
+    <div class="card"><h3>In locale, davvero</h3><p>Nessun server, nessun account, nessuna analytics. I dati salute non lasciano il telefono.</p></div>
+  </div>
+
+  <h2>Accesso anticipato</h2>
+  <p class="lead">Parametri. è in sviluppo. Lascia la tua email per essere avvisato quando sarà disponibile.</p>
+  <form id="parametri-request-form" action="https://formspree.io/f/xoeeljqy" method="POST">
+    <input type="email" name="email" required placeholder="La tua email" aria-label="Email">
+    <input type="hidden" name="_subject" value="Parametri early access request">
+    <input type="hidden" name="message" value="New Parametri early access request from gonnytech.github.io/parametri. Please add the sender to the Parametri early access list and notify them when Parametri is released. The sender email address is in the email field.">
+    <button type="submit">Avvisami</button>
+  </form>
+  <p class="note" id="form-note"></p>
+
+  <footer>
+    <p>Parametri. — un progetto di <a href="https://gonnytech.github.io/">Samuele Gonnella</a>. Anteprima in costruzione.</p>
+    <p>Contesto personale da sensori da polso, non uno strumento clinico. Parlane con un medico.</p>
+  </footer>
+</main>
+<script>
+document.getElementById('parametri-request-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var btn=this.querySelector('button'), note=document.getElementById('form-note');
+  btn.disabled=true; note.textContent='Invio in corso...';
+  try{
+    var r=await fetch(this.action,{method:'POST',body:new FormData(this),headers:{'Accept':'application/json'}});
+    if(r.ok){note.textContent='Richiesta ricevuta. Grazie.';this.reset();}
+    else{note.textContent='Invio non riuscito, riprova.';}
+  }catch(err){note.textContent='Invio non riuscito, riprova.';}
+  btn.disabled=false;
+});
+</script>
+</body>
+</html>
