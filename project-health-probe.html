@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Health Probe &mdash; Local Health Connect Analytics</title>
+  <title>Parametri. &mdash; Local Health Connect Analytics</title>
   <meta name="description"
-    content="Details about the Health Probe project by Samuele Gonnella: a local-first Android app for Health Connect data with deterministic aggregates and a personal 28-day baseline.">
+    content="Details about the Parametri. project by Samuele Gonnella: a local-first Android app for Health Connect data with deterministic aggregates and a personal 28-day baseline.">
   <!-- Fonts -->
   <link rel="stylesheet" href="css/fonts.css">
   <!-- Font Awesome -->
@@ -71,17 +71,17 @@
 
   <main class="container fade-in">
     <section class="project-detail-hero">
-      <h1 class="project-detail-title">Health Probe &mdash; Local Health Connect Analytics</h1>
+      <h1 class="project-detail-title">Parametri. &mdash; Local Health Connect Analytics</h1>
       <div class="project-detail-image-container">
-        <img src="img/health-probe.png" alt="Health Probe screenshot"
+        <img src="img/health-probe.png" alt="Parametri. screenshot"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="img-placeholder" style="display:none;">Health Probe</div>
+        <div class="img-placeholder" style="display:none;">Parametri.</div>
       </div>
     </section>
 
     <section class="card project-detail-body">
       <p>
-        Health Probe is a local-first Android app that reads Health Connect data recorded by a OnePlus Watch 2 via
+        Parametri. is a local-first Android app that reads Health Connect data recorded by a OnePlus Watch 2 via
         OHealth and turns it into deterministic aggregates compared against a personal 28-day baseline. Instead of
         invented health scores, it shows how today compares with your own recent history, and it can generate a
         Markdown summary designed to be shared with local language models. The profile is encrypted with the Android
@@ -116,53 +116,10 @@
       </div>
 
       <div style="margin-top: 1.5rem;">
-        <button id="open-health-probe-modal-btn" class="btn-secondary-style open-health-probe-modal-btn"
-          aria-label="Request early access to Health Probe">
-          <i class="fa-solid fa-key"></i> Request Early Access
-        </button>
+        <a href="parametri/" class="btn-secondary-style" aria-label="Visit the Parametri. website"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Parametri. Website</a>
       </div>
     </section>
   </main>
-
-  <!-- Health Probe Early Access Modal Overlay -->
-  <div class="cv-modal-overlay" id="health-probe-modal" aria-hidden="true">
-    <div class="cv-modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--text-primary);">Request Early Access</h3>
-        <button class="hamburger-btn" id="close-health-probe-modal-btn" aria-label="Close modal" style="width: 36px; height: 36px; font-size: 0.9rem;">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <p id="health-probe-modal-desc" style="font-size: 0.9rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
-        Enter your email to request early access to the Health Probe GitHub repository as soon as it goes public.
-      </p>
-
-      <!-- Form con Formspree -->
-      <form id="health-probe-request-form" action="https://formspree.io/f/xoeeljqy" method="POST" style="display: flex; flex-direction: column; gap: 1rem;">
-        <input type="hidden" name="_subject" value="Health Probe early access request">
-        <input type="hidden" name="message" value="New Health Probe early access request from gonnytech.github.io. Please add the sender to the Health Probe early access list and notify them when the Health Probe repository is released to the public. The sender email address is in the email field.">
-        <input type="email" name="email" placeholder="Your email..." required
-          style="padding: 0.75rem 1rem; border-radius: 10px; background: var(--bg-primary); border: 2px solid var(--border-card); color: var(--text-primary); font-family: var(--font-body); font-size: 0.9rem; outline: none;">
-
-        <button type="submit" class="btn-style" style="width: 100%; justify-content: center;">
-          <i class="fa-solid fa-paper-plane"></i>
-          Request Access
-        </button>
-        <p id="health-probe-error-message" role="alert" style="display: none; font-size: 0.9rem; color: #e5484d; text-align: center;">Something went wrong. Please try again or contact me on GitHub.</p>
-      </form>
-
-      <!-- Messaggio di ringraziamento -->
-      <div id="health-probe-success-message" style="display: none; text-align: center; padding: 1.5rem 0;">
-        <i class="fa-solid fa-circle-check" style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 0.75rem;"></i>
-        <h4 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-primary); margin-bottom: 0.5rem;">Request Received!</h4>
-        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;">
-          Thank you! You'll receive an invite or update as soon as Health Probe drops.<br>
-          <strong style="color: var(--text-primary); font-weight: 500;">Stay tuned!</strong>
-        </p>
-      </div>
-    </div>
-  </div>
 
   <!-- Footer -->
   <footer class="footer">
